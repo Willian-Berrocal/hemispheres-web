@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MVP IA HEMISPHERES</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>IA en Perú y LAC frente a Europa y el mundo</h1>
+  </header>
+
+  <section class="sec" id="s-mapa">
+    <div class="intro"><h2>Dónde está cada país</h2><p>Estado de la IA en cada país de LAC y en la Unión Europea según los papers. Cambia la vista y toca un país o Europa.</p></div>
+    <div class="card">
+      <span class="eyebrow">1 · Mapa</span>
+      <div class="insight"><span class="lab">Hallazgo</span><p class="tx" id="map-ins"></p></div>
+      <div class="panel">
+        <div class="seg" id="mode" role="group" aria-label="Vista del mapa"></div>
+        <div class="mapgrid">
+          <div class="mapbox"><svg id="map" class="map" viewBox="0 0 520 770" role="img" aria-label="Mapa de América Latina y de la Unión Europea coloreado según el avance en IA"></svg></div>
+          <div class="side">
+            <div><span class="k" id="leg-k">Estado</span><div class="legend" id="legend"></div></div>
+            <div class="ficha" id="ficha"></div>
+          </div>
+        </div>
+        <p class="base">Los países en gris no tienen datos en los papers. «Sin dato» significa que los papers no describen ese país en esta vista.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-olas">
+    <div class="intro"><h2>Quién se mueve y cuándo</h2><p>El mundo marca el ritmo con cumbres y principios. En LAC, solo Perú y El Salvador ya tienen una ley de IA.</p></div>
+    <div class="card">
+      <span class="eyebrow">2 · Línea de tiempo</span>
+      <div class="insight"><span class="lab">Hallazgo</span><p class="tx"><strong>Perú</strong> aprobó su ley de IA en 2023, un año antes de que el <strong>AI Act</strong> europeo entrara en vigor.</p></div>
+      <div class="panel">
+        <div class="hint">Toca una tarjeta para ver el detalle. Usa el deslizador para avanzar en el tiempo.</div>
+        <div class="tlscroll" id="tl-scroll"><div class="htl" id="tl"></div></div>
+        <div class="tlnav"><span aria-hidden="true">2019</span><input type="range" id="tl-slider" min="0" max="1000" step="1" value="0" aria-label="Avanzar en la línea de tiempo"><span aria-hidden="true">2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-brecha">
+    <div class="intro"><h2>La brecha</h2><p>LAC tiene los recursos para la IA, pero le falta infraestructura, inversión y preparación.</p></div>
+    <div class="card">
+      <span class="eyebrow">3 · Brecha</span>
+      <div class="insight"><span class="lab">Hallazgo</span><p class="tx">LAC produce cerca del <strong>40% del cobre</strong> del mundo, pero tiene menos del <strong>5% de los centros de datos</strong>.</p></div>
+      <div class="panel">
+        <div class="gt">
+          <div class="gh"><h3>Peso de LAC en el mundo</h3><button class="btn sm" id="i-rec" type="button">¿Por qué importan el cobre y el litio?</button></div>
+          <div class="rows" id="g2"></div>
+        </div>
+        <hr class="sep">
+        <div class="gt">
+          <div class="gh"><h3>Preparación para IA (índice ILIA 2024, de 100)</h3><button class="btn sm" id="i-ilia" type="button">¿Qué es el ILIA?</button></div>
+          <div class="rows" id="g1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="sheet" tabindex="-1">
+    <button class="x" id="m-x" type="button" aria-label="Cerrar">×</button>
+    <span class="m-meta" id="m-meta"></span>
+    <h3 id="m-t"></h3>
+    <div class="m-b" id="m-b"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
